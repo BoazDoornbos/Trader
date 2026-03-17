@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark-900 text-gray-100 font-mono;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-500 rounded-full;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-800 border border-dark-600 rounded-xl p-4;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold tabular-nums;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Blinking status dot */
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+}
+.status-dot.scanning { @apply bg-brand-blue animate-pulse; }
+.status-dot.opportunity_found { @apply bg-brand-yellow animate-pulse; }
+.status-dot.executing { @apply bg-brand-purple animate-pulse; }
+.status-dot.idle { @apply bg-gray-500; }
+.status-dot.error { @apply bg-brand-red animate-pulse; }
+.status-dot.stopped { @apply bg-gray-700; }
